@@ -30,7 +30,7 @@ Path
 Transcript stopped, output file is /Users/jimtru/src/projects/transcript/s2
 ```
  
-This one is really confusing, but explainable (but perhaps not satisfying). ‘Write-Host 4’ is visible before `get-location` because Write-Host is hot-rodded directly into the host and emitted (there’s code in transcription which essentially tees the output to the transcript file and the console). Then we have the regular output of `get-location` and `write-output 5` sent as output of the script. Since transcription is turned off before the script exits, it’s not rendered in the transcript, because the objects were sent to the next consumer in the pipeline (in this case, it’s out-default which is what the engine does automatically). The tricky bit is that strings are also somewhat hot-rodded in our formatting, so the first `write-output 2` gets emitted and captured by the transcript, but the insertion of the `get-location` object causes it to be pushed into the stack of things that need actual formatting, which sets a bit of state for any remaining objects which may need formatting (which is why the second `write-output 5` doesn’t get transcripted.
+This one is really confusing, but explainable (but perhaps not satisfying). `Write-Host 4` is visible before `get-location` because Write-Host is hot-rodded directly into the host and emitted (there’s code in transcription which essentially tees the output to the transcript file and the console). Then we have the regular output of `get-location` and `write-output 5` sent as output of the script. Since transcription is turned off before the script exits, it’s not rendered in the transcript, because the objects were sent to the next consumer in the pipeline (in this case, it’s out-default which is what the engine does automatically). The tricky bit is that strings are also somewhat hot-rodded in our formatting, so the first `write-output 2` gets emitted and captured by the transcript, but the insertion of the `get-location` object causes it to be pushed into the stack of things that need actual formatting, which sets a bit of state for any remaining objects which may need formatting (which is why the second `write-output 5` doesn’t get transcripted.
  
 ```
 **********************
@@ -60,7 +60,7 @@ write-output "5"
 stop-transcript
 ```
 
-We can see that the `write-host` happen before anything, and then the objects start to come out. The string output essentially forces the object to be rendered to the screen, but you’ll notice that the transcript contains only the output of Write-Host. That’s because those were piped to the formatting after the script turned off transcription.
+We can see that the `write-host` happen before anything, and then the objects start to come out. The string output essentially forces the object to be rendered to the screen, but you'll notice that the transcript contains only the output of `Write-Host`. That’s because those were piped to the formatting after the script turned off transcription.
  
 ```powershell 
 PS> ./s3.ps1
@@ -143,7 +143,7 @@ End time: 20191106115255
 
 ## A Possible Way
 
-Lastly, here’s a slight variation on the original, but now everything will be in the transcript. I’ve taken the code of interest and am calling the formatter forcefully via out-default. You’ll notice that the last Write-Host call is still out of order, that’s because of the short-circuiting of write-host which is a direct call into the host and does not go into the output stream.
+Lastly, here’s a slight variation on the original, but now everything will be in the transcript. I’ve taken the code of interest and am calling the formatter forcefully via `out-default`. You’ll notice that the last `Write-Host` call is still out of order, that’s because of the short-circuiting of `write-host` which is a direct call into the host and does not go into the output stream.
  
 ```powershell
 start-transcript s5 -usemin
