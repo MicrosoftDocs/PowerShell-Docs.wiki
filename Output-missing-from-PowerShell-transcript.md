@@ -2,7 +2,7 @@ Mixing and matching objects, strings, and write-host with transcription is reall
  
 I'm not sure this is bug, per se, but a subtle interaction between the script and how transcription works with our pipelines. I will agree that it is in no way intuitive.
  
-One of the things that happens when you emit objects, is that the formatting of those objects gets handled by `Out-Default`, but after the script has completed and since transcription has stopped, that output doesn’t get transcribed. Strings are handled differently, they’re sometimes short-circuited through formatting (but sometimes not). The combination of write-host (which makes an immediate write), write-object <string> (which may get short-circuited through formatting), and output of a `<complexObject>` makes this pretty hard to reason about what’s going to happen. However, there may be a way that you may want to try (See "A POSSIBLE WAY" below).
+One of the things that happens when you emit objects, is that the formatting of those objects gets handled by `Out-Default`, but after the script has completed and since transcription has stopped, that output doesn’t get transcribed. Strings are handled differently, they’re sometimes short-circuited through formatting (but sometimes not). The combination of write-host (which makes an immediate write), write-object <string> (which may get short-circuited through formatting), and output of a `<complexObject>` makes this pretty hard to reason about what’s going to happen. However, there may be a way that you may want to try. See [A POSSIBLE WAY](#a-possible-way).
  
 ## Variation 1 – your scenario, with the output of a structured object at the end of all of the other operations.
 
