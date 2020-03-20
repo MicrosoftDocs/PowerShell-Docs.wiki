@@ -1,3 +1,5 @@
+https://github.com/MicrosoftDocs/PowerShell-Docs/issues/3119
+
 As a general principle, PowerShell is as case insensitive as possible while preserving case and not breaking the underlying OS.
 
 In the case of the Unix filesystem manipulation and environmental variables - these directly affect the underlying OS and integration with other tools so we have to be case sensitive.
