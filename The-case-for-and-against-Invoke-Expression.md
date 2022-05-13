@@ -65,4 +65,4 @@ output scenario, I would say "carefully parse or construct the command" (ideally
 - [Invoke-Expression Considered Harmful](https://devblogs.microsoft.com/powershell/invoke-expression-considered-harmful/)
 - https://github.com/MicrosoftDocs/PowerShell-Docs/issues/4897
 - https://github.com/MicrosoftDocs/PowerShell-Docs/issues/2679
-- https://github.com/PowerShell/PowerShell/issues/11662
+- https://github.com/PowerShell/PowerShell/issues/11662 - see comments for updated feedback
