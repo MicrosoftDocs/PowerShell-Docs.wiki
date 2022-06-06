@@ -8,4 +8,4 @@
 
 ## Actions documentation
 
-- [Action 1](https://github.com/MicrosoftDocs/PowerShell-Docs/wiki/Actions/Action1)
+- [Action 1](https://github.com/MicrosoftDocs/PowerShell-Docs/wiki/Action1)
