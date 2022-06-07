@@ -1,6 +1,6 @@
 ## PowerShell-Docs Process documentation
 
-[Home](https://github.com/MicrosoftDocs/PowerShell-Docs/wiki/Home)
+[Home](./Home)
 
 ## Process Docs
 
